@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card">
+  <h1>Enable 2FA</h1>
+  <p>In Google Authenticator choose "Enter a setup key" (time based) and type this key:</p>
+  <p><code>{{ secret }}</code></p>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>6-digit code <input name="code" required inputmode="numeric" maxlength="6"></label>
+  <button>Turn on</button>
+</form>
+{% endblock %}

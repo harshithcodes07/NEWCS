@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Security monitor</h1>
+<div class="stats">
+  <div><b>{{ stats['total'] }}</b>Events (24 h)</div>
+  <div><b>{{ stats['success'] }}</b>Successful</div>
+  <div><b>{{ stats['failed'] }}</b>Failed</div>
+  <div><b>{{ stats['alerts'] }}</b>High-risk alerts</div>
+</div>
+<h2>Blocked IP addresses</h2>
+{% for b in blocked %}
+<form method="post" action="{{ url_for('main.unblock') }}" class="row">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="ip" value="{{ b['ip'] }}">
+  <span>{{ b['ip'] }} until {{ b['blocked_until'] | when }}</span><button>Unblock</button>
+</form>
+{% else %}<p>None.</p>{% endfor %}
+<h2>Locked accounts</h2>
+{% for u in locked %}
+<form method="post" action="{{ url_for('main.unlock') }}" class="row">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="username" value="{{ u['username'] }}">
+  <span>{{ u['username'] }} until {{ u['locked_until'] | when }}</span><button>Unlock</button>
+</form>
+{% else %}<p>None.</p>{% endfor %}
+<h2>Latest 100 events</h2>
+{% include "_events.html" %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome, {{ g.user['username'] }}</h1>
+<p>Two-factor authentication: <strong>{{ 'On' if g.user['totp_secret'] else 'Off' }}</strong></p>
+<h2>Your recent sign-in activity</h2>
+{% include "_events.html" %}
+{% endblock %}

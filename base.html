@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberShield</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <strong>CyberShield</strong>
+    {% if g.user %}
+      <a href="{{ url_for('main.dashboard') }}">My activity</a>
+      {% if g.user['is_admin'] %}<a href="{{ url_for('main.admin') }}">Security monitor</a>{% endif %}
+      {% if not g.user['totp_secret'] %}<a href="{{ url_for('main.setup_2fa') }}">Enable 2FA</a>{% endif %}
+      <form method="post" action="{{ url_for('main.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button>Sign out</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('main.login') }}">Sign in</a>
+      <a href="{{ url_for('main.register') }}">Register</a>
+    {% endif %}
+  </nav>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="flash {{ category }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
